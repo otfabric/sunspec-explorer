@@ -1,5 +1,18 @@
 # sunspec-explorer Releases
 
+## v0.3.4
+
+**Date:** 2026-11-30
+**Previous release:** v0.3.3
+
+No feature is added or changed.
+
+### Changed
+
+- Built on go-sunspec v0.13.0 (was v0.12.2) and go-modbus v1.24.0 (was v1.23.0) (go-sunspec RELEASE.md, v0.12.3..v0.13.0; go-modbus RELEASE.md, v1.24.0). The explorer uses the go-modbus client only, reads with FC 03 and 04 and never writes. What these releases change is in parts it does not use: the decision points and observations of go-sunspec's `Server` and of the go-modbus server (`Authorizer`, `ConnectionAuthorizer`, `CloseConnection`, `ServerOptions.OnRead`, `OnWrite`, `OnEvent`), the client's write decision point (`Device.WriteOptions`), which no read path consults, and the opt-in client TLS hook (`Config.ConfigureTLS`), which the explorer does not set. Discovery adds `DiscoveryResult.Anomalies`; the explorer keeps reporting the discovery warnings as before and its API, snapshots and recordings are unchanged. Nothing changes on the wire.
+
+---
+
 ## v0.3.3
 
 **Date:** 2026-11-23
