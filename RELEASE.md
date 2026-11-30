@@ -1,5 +1,18 @@
 # sunspec-explorer Releases
 
+## v0.3.5
+
+**Date:** 2026-11-30
+**Previous release:** v0.3.4
+
+No feature is added or changed.
+
+### Changed
+
+- Built on go-sunspec v0.14.0 (was v0.13.0) and go-modbus v1.25.0 (was v1.24.0) (go-sunspec RELEASE.md, v0.14.0; go-modbus RELEASE.md, v1.24.1..v1.25.0). The explorer uses the go-modbus client only, reads with FC 03 and 04 and never writes. Both releases change only server-side parts it does not use: go-sunspec's `Server` (a decision of `OnWrite` or `OnRead` no longer ends when its client leaves, the Breaking change of v0.14.0, and the keys `ConnectionID` and `RequestSeq` on `ServerEvent`, `ServerRead` and `ServerWrite`), and go-modbus's server (the same keys on the request structs, a cause on a handler's context, `DecisionEnded`). The go-sunspec and go-modbus servers in the explorer's tests are test peers. Its API, snapshots and recordings are unchanged, and nothing changes on the wire.
+
+---
+
 ## v0.3.4
 
 **Date:** 2026-11-30
