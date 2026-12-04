@@ -20,12 +20,12 @@ github.com/mattn/go-colorable v0.1.14 h1:9A9LHSqF/7dyVVX6g0U9cwm9pG3kP9gSzcuIPHP
 github.com/mattn/go-colorable v0.1.14/go.mod h1:6LmQG8QLFO4G5z1gPvYEzlUgJ2wF+stgPZH1UqBm1s8=
 github.com/mattn/go-isatty v0.0.20 h1:xfD0iDuEKnDkl03q4limB+vH+GxLEtL/jb4xVJSWWEY=
 github.com/mattn/go-isatty v0.0.20/go.mod h1:W+V8PltTTMOvKvAeJH7IuucS94S2C6jfK/D7dTCTo3Y=
-github.com/otfabric/go-modbus v1.25.0 h1:FIvfdvUOJOP6mAVEtc10V+q9l/4xcKj61j2X3W9EYik=
-github.com/otfabric/go-modbus v1.25.0/go.mod h1:vPP3e6BiL8H/jwlK90htH7HLHduWhiEHx7M46QTeMcw=
+github.com/otfabric/go-modbus v1.28.0 h1:QpJVrqQskBt0WH/bM6X188JyR8OWO8V1Mskbw7TcIbs=
+github.com/otfabric/go-modbus v1.28.0/go.mod h1:vPP3e6BiL8H/jwlK90htH7HLHduWhiEHx7M46QTeMcw=
 github.com/otfabric/go-serial v0.5.0 h1:hbKs9n/XLa7NnFlG3ftoNRIBsRkeS9NTO2tbqOyS1O4=
 github.com/otfabric/go-serial v0.5.0/go.mod h1:CGEz7RtffVDY/EBU8oN/ydSCjMOdtRpB0LNTc8BmSUQ=
-github.com/otfabric/go-sunspec v0.14.0 h1:NnjGQhRO7oNh/xM/kXCpOn90z+pZOehxTm5XO6S88kk=
-github.com/otfabric/go-sunspec v0.14.0/go.mod h1:/211eAeQs4ZNrwh23kk5erCPWE0m377DUvdO8Uw9cG4=
+github.com/otfabric/go-sunspec v0.16.0 h1:yymt7QTbNiL79mndomSJ51iTHk1qaRYLH05u6qJEvos=
+github.com/otfabric/go-sunspec v0.16.0/go.mod h1:P1VHLszeDpZOIebdWYDhvB0em7ww+pVmNhkwtixgnMI=
 github.com/pmezard/go-difflib v1.0.0 h1:4DBwDE0NGyQoBHbLQYPwSUPoCMWR5BEzIk/f1lZbAQM=
 github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
 github.com/santhosh-tekuri/jsonschema/v6 v6.0.3 h1:1EYB5IzjZawrrnELUi78f9fPu57HuXjmddZPjrls/28=
