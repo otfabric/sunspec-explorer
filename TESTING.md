@@ -85,6 +85,28 @@ The rows of the engineering standards' matrix (lifecycle.md, L1–L16) for the l
 
 Run them with the race detector and repeated: `go test -race -count=20 -run 'Concurrent|Races|During' ./internal/engine`.
 
+## Callback isolation matrix (C1 to C12)
+
+The callback regression rows C1 to C12 (otfabric/engineering `standards/concurrency.md`, policy 1.8, CONC-R01 and CONC-R02) cover application code: code that a component does not own and runs under its own locks or from its own goroutines. The Explorer has no such boundary of its own. Every package is under `internal/` or `cmd/`, so no other module supplies code to it; it loads no plugin, script or hook, and device files and recordings are data. The code it does not own falls into two groups:
+
+- **Event consumers** (the browser's server-sent event stream in `internal/api`, the Wails window in `internal/gui/app.go` `ServiceStartup`). The hub hands each event to a subscriber's bounded channel without blocking (`internal/engine/events.go`, `publish` and `deliver`, 256 events per subscriber); a subscriber that lags misses events and gets a resync, and each consumer reads its channel on a goroutine of its own (L11, L12).
+- **Callbacks the engine passes into go-modbus**: the client `Metrics`, `readonly.Guard` (`internal/readonly/guard.go`), which only counts with atomics and logs the first refused request once. go-modbus calls `ClientMetrics` with its request turn released (otfabric/engineering `audit/reviews/policy-1.8/go-modbus.md`, Application execution boundaries). The Explorer sets no client logger, `Dialer`, retry policy or TLS callback (a static certificate and root pool, `internal/engine/session.go`), so the go-modbus findings about those sites (MB-3, MB-5) are not reached; it runs no go-modbus or go-sunspec server, so the server-side findings (MB-1, MB-2, MB-4, MB-6, MB-7, SUNS-1 to SUNS-4) are not reached either.
+
+| Row | Reason it does not apply |
+|---|---|
+| C1 A callback blocks indefinitely | n/a: no application code runs on an engine goroutine. A consumer that stops reading blocks only its own goroutine and loses events to a resync (`TestHubSlowSubscriber`) |
+| C2 A callback re-enters the API that called it | n/a: the event consumers call the `Service` as ordinary clients, with no engine lock held; `Guard` calls nothing back |
+| C3 A callback calls another API of the library | n/a: as C2, so no lock order to invert |
+| C4 A callback calls `Close` | n/a: no callback of the Explorer's; a consumer's `CloseSession` is an ordinary request (L1, L2) |
+| C5 Every execution reservation is occupied | n/a: no execution reservation for code the Explorer does not own. Its own limits (`MaxSessions`, the hub's buffer, the recording limits) are tested where they are defined |
+| C6 Timeouts repeat under sustained load | n/a: no callback runs under a timeout of the Explorer's; requests time out in go-modbus |
+| C7 A result arrives after its deadline, session end or `Close` | n/a: the Explorer applies no result of code it does not own; late answers are go-modbus's (L7) |
+| C8 An observer or event consumer blocks or fails during a state change | n/a as a callback: events are published after the change, to bounded channels, without blocking; a consumer cannot change or delay the engine's state (`TestHubSlowSubscriber`, `TestEventsResume`) |
+| C9 A store commits and then fails or stops responding | n/a: no application-supplied store; the recording store is the Explorer's own files |
+| C10 A callback panics or calls `runtime.Goexit` during a concurrent mutation | n/a: no code the Explorer does not own runs on its goroutines or under its locks |
+| C11 Shutdown while a callback is abandoned | n/a: no callback to abandon; the daemon's shutdown is bounded (`TestShutdownTimeout`, L15) |
+| C12 No callback is configured | n/a: nothing can be configured from outside the module |
+
 ## Coverage policy
 
 `TEST_PKGS` is the engine, the daemon and what they are built from. `cmd/sunspec-explorer` and `internal/gui` are excluded: the Wails shell needs a window. `codecov.yml` ignores `cmd/**`, `internal/gui/**` and `frontend/**`.
