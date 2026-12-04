@@ -1,5 +1,24 @@
 # sunspec-explorer Releases
 
+## v0.3.6
+
+**Date:** 2026-12-04
+**Previous release:** v0.3.5
+
+No feature is added or changed.
+
+### Changed
+
+- **Built on go-sunspec v0.16.0 (was v0.14.0) and go-modbus v1.28.0 (was v1.25.0).** See go-sunspec RELEASE.md v0.15.0..v0.16.0 and go-modbus RELEASE.md v1.26.0..v1.28.0. The explorer uses only the go-modbus client: it reads with FC 03 and 04 and never writes.
+  - **Parts it does not use.** Most of what these releases change:
+    - go-sunspec's `Server`: `OnEvent` delivered asynchronously from a bounded queue (the Breaking change of v0.16.0), `MaxPendingDecisions`, and `Update` retries bounded at `MaxUpdateAttempts`;
+    - go-sunspec's `WriteOptions.OnEvent`;
+    - go-modbus's server: admission, the accept loop's logging and callbacks, TLS handshakes, `Shutdown`. The go-sunspec and go-modbus servers in the explorer's tests are test peers.
+  - **The one client change it sees.** go-modbus's `Client.Close` is now bounded by the client's `Timeout`. When a connection does not close in time (a TLS peer that does not read its `close_notify`), `Close` returns, the close goes on in the background and is counted. Disconnecting a target therefore always ends within the timeout.
+  - **Unchanged.** Its API, snapshots and recordings, and nothing on the wire.
+
+---
+
 ## v0.3.5
 
 **Date:** 2026-11-30
