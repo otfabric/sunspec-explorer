@@ -1,5 +1,18 @@
 # sunspec-explorer Releases
 
+## v0.3.7
+
+**Date:** 2026-12-05
+**Previous release:** v0.3.6
+
+No feature is added or changed. Nothing changes on the wire.
+
+### Changed
+
+- Built on go-modbus v1.31.0 (was v1.28.0) (go-modbus RELEASE.md, v1.29.0..v1.31.0). The explorer's code is unchanged and its tests pass with the race detector. It uses only the go-modbus client and waits for its running read before it closes a session, so the bounded drain of `Client.Close` (v1.31.0) does not lengthen a disconnect; a disconnect still ends within twice the client's timeout at most.
+
+---
+
 ## v0.3.6
 
 **Date:** 2026-12-04
