@@ -1,5 +1,22 @@
 # sunspec-explorer Releases
 
+## v0.3.8
+
+**Date:** 2026-12-05
+**Previous release:** v0.3.7
+
+No feature is added or changed. Nothing changes on the wire.
+
+### Changed
+
+- Built on go-modbus v1.32.0 (was v1.31.0) and go-sunspec v0.17.0 (was v0.16.0) (go-modbus RELEASE.md v1.32.0, go-sunspec RELEASE.md v0.17.0). The explorer's code is unchanged and its tests pass with the race detector.
+  - **Impact: none for the explorer's users.** The behaviour changes of these releases are in parts the explorer does not use or values it never sets:
+    - go-sunspec's `Server` and the go-modbus server's decision hooks (bounded, failing closed) are used only by the test peers;
+    - the explorer's client sets no `RetryPolicy` (no retries), so the rule that an unknown outcome is never retried, the `MaxAttempts` 0 default and the bound on `ShouldRetry` do not reach it;
+    - its `Timeout` and `DialTimeout` are at most 60 s, below go-modbus's 10-minute cap.
+
+---
+
 ## v0.3.7
 
 **Date:** 2026-12-05
