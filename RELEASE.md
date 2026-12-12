@@ -1,5 +1,19 @@
 # sunspec-explorer Releases
 
+## v0.3.11
+
+**Date:** 2026-12-12
+**Previous release:** v0.3.10
+
+No feature is added or changed. Nothing changes on the wire.
+
+### Changed
+
+- Built on go-modbus v1.35.0 (was v1.34.1) (go-modbus RELEASE.md, v1.35.0); go-sunspec stays at v0.17.0. The explorer's code is unchanged and its tests pass with the race detector.
+  - **Impact: none for the explorer's users.** v1.35.0 changes only the go-modbus server (new framings, the `rtu://` server's defaults); the explorer is a read-only client, and its go-modbus servers are `tcp://` test peers.
+
+---
+
 ## v0.3.10
 
 **Date:** 2026-12-12
