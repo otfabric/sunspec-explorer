@@ -1,5 +1,19 @@
 # sunspec-explorer Releases
 
+## v0.3.12
+
+**Date:** 2026-12-12
+**Previous release:** v0.3.11
+
+No feature is added or changed. Nothing changes on the wire.
+
+### Changed
+
+- Built on go-sunspec v0.20.0 (was v0.17.0) (go-sunspec RELEASE.md, v0.18.0..v0.20.0); go-modbus stays at v1.35.0. The explorer's code is unchanged and its tests pass with the race detector.
+  - **Impact: none for the explorer's users.** In these releases go-sunspec's code changed only in documentation: detection, discovery, decoding and the models are the same, so what the explorer reads and shows is unchanged. Each release moved go-sunspec's go-modbus requirement, which the explorer already requires at v1.35.0, so their behaviour changes were already in effect. The changes to go-sunspec's `Serve` (the `TLSHandshakeTimeout` cap, the accept loop, the serial and datagram framings) concern a SunSpec server, which the explorer runs only as a test peer.
+
+---
+
 ## v0.3.11
 
 **Date:** 2026-12-12
