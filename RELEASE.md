@@ -1,5 +1,19 @@
 # sunspec-explorer Releases
 
+## v0.3.10
+
+**Date:** 2026-12-12
+**Previous release:** v0.3.9
+
+No feature is added or changed. Nothing changes on the wire.
+
+### Changed
+
+- Built on go-modbus v1.34.1 (was v1.32.0) (go-modbus RELEASE.md, v1.33.0..v1.34.1); go-sunspec stays at v0.17.0. The explorer's code is unchanged and its tests pass with the race detector.
+  - **Impact: none for the explorer's users.** Its client's `Timeout` and `DialTimeout` are at most 60 s, below the 10-minute cap of v1.33.0, and it sets no `RetryPolicy`, so the bound on concurrent `ShouldRetry` calls does not reach it. Its read-only guard observes requests only: it sets no `ClientConnectionMetrics`, `TLSHandshakeMetrics` or `ResponseAnomalyMetrics`, so the client's separate capacity for security reports (v1.34.0) does not apply. It sets neither of the new serial settings (`SerialFlowControl`, `SerialRS485`), so a serial link is opened as before. The go-modbus servers, `rtu://` included, are used only by the test peers.
+
+---
+
 ## v0.3.9
 
 **Date:** 2026-12-12
