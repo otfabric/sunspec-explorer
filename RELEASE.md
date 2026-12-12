@@ -1,5 +1,18 @@
 # sunspec-explorer Releases
 
+## v0.3.12
+
+**Date:** 2026-12-12
+**Previous release:** v0.3.11
+
+No feature is added or changed. Nothing changes on the wire.
+
+### Changed
+
+- Built on go-sunspec v0.20.0 (was v0.17.0) (go-sunspec RELEASE.md, v0.18.0..v0.20.0). go-sunspec's code is unchanged in these releases apart from doc comments: they move its go-modbus and go-serial requirements, which the explorer already met itself (go-modbus v1.35.0, go-serial v0.7.0). The Breaking changes of v0.19.0 and v0.20.0 concern the servers go-sunspec's `Serve` builds; the explorer only reads as a client and builds no server, so they do not reach it.
+
+---
+
 ## v0.3.11
 
 **Date:** 2026-12-12
