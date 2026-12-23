@@ -1,5 +1,18 @@
 # sunspec-explorer Releases
 
+## v0.3.14
+
+**Date:** 2026-12-23
+**Previous release:** v0.3.13
+
+No feature is added or changed. Nothing changes on the wire.
+
+### Changed
+
+- Built on go-sunspec v0.21.0 (was v0.20.0) (go-sunspec RELEASE.md, v0.21.0). Its behaviour changes concern the events and decisions of a SunSpec server and the events of a client's writes; the explorer only reads and uses neither. Its code is unchanged.
+- The repository follows otfabric/engineering policy 1.11 (was 1.9).
+
+---
 ## v0.3.12
 
 **Date:** 2026-12-12
