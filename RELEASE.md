@@ -1,5 +1,18 @@
 # sunspec-explorer Releases
 
+## v0.3.15
+
+**Date:** 2027-01-01
+**Previous release:** v0.3.14
+
+No feature is added or changed. Nothing changes on the wire.
+
+### Changed
+
+- Built on go-modbus v1.35.2 (was v1.35.0) (go-modbus RELEASE.md, v1.35.1..v1.35.2). v1.35.2 fixes one case of `Client.Close`: a request whose response had arrived while `Close` was waiting for it could fail with `modbus.ErrClientNotOpen`; it now returns its response. It also stops formatting debug log entries that nobody receives. The explorer's code is unchanged.
+
+---
+
 ## v0.3.14
 
 **Date:** 2026-12-23
