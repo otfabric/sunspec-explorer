@@ -1,5 +1,18 @@
 # sunspec-explorer Releases
 
+## v0.3.16
+
+**Date:** 2027-01-02
+**Previous release:** v0.3.15
+
+No feature is added or changed. Nothing changes on the wire.
+
+### Changed
+
+- Built on go-modbus v1.35.4 (was v1.35.2) (go-modbus RELEASE.md, v1.35.3..v1.35.4). v1.35.4 changes only the `rtu://` server, and the explorer is a client, so it behaves as before.
+
+---
+
 ## v0.3.15
 
 **Date:** 2027-01-01
